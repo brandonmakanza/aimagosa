@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aimago Studio — Offer Packages</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #06060A;
+    --surface: #0F0F16;
+    --surface2: #181820;
+    --border: #242432;
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --red: #E8445A;
+    --blue: #378ADD;
+    --text: #F0EEE8;
+    --muted: #77778A;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Grain effect */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.045'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.8;
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 6rem;
+  }
+
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 4rem;
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+  }
+  .logo span { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 4rem 1rem 5rem;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 8px 20px;
+    border-radius: 9999px;
+    background: rgba(201,168,76,0.08);
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 7vw, 5.2rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    margin: 1.5rem 0 1.2rem;
+  }
+  .hero h1 em {
+    font-style: normal;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    max-width: 620px;
+    margin: 0 auto 2.5rem;
+    font-size: 17px;
+    color: var(--muted);
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    color: #0A0805;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 0.05em;
+    padding: 16px 42px;
+    border-radius: 9999px;
+    text-decoration: none;
+    box-shadow: 0 10px 40px rgba(201,168,76,0.3);
+    transition: all 0.2s;
+  }
+  .cta-btn:hover { transform: translateY(-3px); opacity: 0.95; }
+
+  /* Section Label */
+  .section-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.2rem;
+  }
+
+  /* Cards */
+  .pkg-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 20px;
+    margin-bottom: 5rem;
+  }
+  .pkg {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+  .pkg:hover { transform: translateY(-8px); border-color: var(--gold); }
+  .pkg.featured { border-color: var(--red); box-shadow: 0 0 0 2px rgba(232,68,90,0.15); }
+
+  .pkg-header {
+    padding: 28px 28px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .pkg-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 9999px;
+    background: rgba(232,68,90,0.15);
+    color: var(--red);
+    margin-bottom: 12px;
+  }
+  .pkg-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .pkg-tagline { font-size: 13.5px; color: var(--muted); margin: 6px 0 16px; }
+  .pkg-price {
+    font-family: 'Syne', sans-serif;
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: var(--text);
+  }
+  .pkg-price small { font-size: 14px; font-weight: 400; color: var(--muted); }
+
+  .pkg-body {
+    padding: 24px 28px;
+  }
+  .pkg-body ul {
+    list-style: none;
+  }
+  .pkg-body li {
+    padding: 9px 0;
+    font-size: 14px;
+    color: #B8B8C8;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .pkg-body li:before {
+    content: "✓";
+    color: var(--gold);
+    font-weight: bold;
+  }
+
+  .pkg-foot {
+    padding: 18px 28px;
+    background: rgba(0,0,0,0.3);
+    font-size: 12.5px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+
+  /* Masterclass Highlight */
+  .masterclass {
+    background: linear-gradient(135deg, #1A170F, var(--surface));
+    border: 2px solid var(--gold);
+    border-radius: 20px;
+    padding: 40px;
+    margin: 4rem 0;
+    text-align: center;
+  }
+  .masterclass h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.4rem;
+    margin-bottom: 1rem;
+  }
+  .masterclass .price {
+    font-size: 4.2rem;
+    font-weight: 800;
+    color: var(--gold);
+    margin: 1rem 0;
+  }
+
+  /* Footer CTA */
+  .bottom-cta {
+    text-align: center;
+    padding: 4rem 1rem;
+    background: var(--surface);
+    border-radius: 20px;
+    margin-top: 4rem;
+  }
+
+  @media (max-width: 860px) {
+    .pkg-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="logo">AIMAGO <span>STUDIO</span></div>
+    <a href="mailto:hello@aimago.studio" style="color:var(--muted); text-decoration:none;">hello@aimago.studio</a>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">Choose how you want to work with Aimago</div>
+    <h1>Professional AI Vehicle Imagery<br><em>— your way.</em></h1>
+    <p>Whether you want to <strong>outsource</strong> imagery on demand, get a full dealership website + marketing package, or <strong>bring the entire skill in-house</strong> with our Masterclass — we have the right solution for your business.</p>
+    <a href="mailto:hello@aimago.studio" class="cta-btn">Get a custom quote →</a>
+  </div>
+
+  <hr style="border:none; border-top:1px solid var(--border); margin:4rem 0;">
+
+  <!-- MASTERCLASS -->
+  <div class="masterclass">
+    <div style="font-size:11px; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); font-weight:700;">High-Ticket Training Programme</div>
+    <h2>Stop outsourcing.<br><em>Own the skill forever.</em></h2>
+    <p style="max-width:620px; margin:1.5rem auto; color:var(--muted);">Complete hands-on AI Imagery Masterclass for dealerships &amp; fleet operators.<br>Train up to 5 team members in-house.</p>
+    
+    <div class="price">R90,000</div>
+    <p style="font-size:13px; color:var(--muted);">Once-off • Full-day in-person workshop + 60 days support • Lifetime course access</p>
+    
+    <a href="mailto:hello@aimago.studio" class="cta-btn" style="background:#C9A84C; margin-top:1.5rem;">Apply for the Masterclass →</a>
+  </div>
+
+  <p class="section-label">Service Packages</p>
+
+  <!-- FULL PACKAGES -->
+  <div class="pkg-grid">
+
+    <!-- Starter -->
+    <div class="pkg">
+      <div class="pkg-header">
+        <div class="pkg-name">Starter</div>
+        <div class="pkg-tagline">Get online fast &amp; professional</div>
+        <div class="pkg-price">R4,500 <small>once-off</small></div>
+      </div>
+      <div class="pkg-body">
+        <ul>
+          <li>5 AI vehicle images (studio background)</li>
+          <li>5-page basic dealership website</li>
+          <li>Up to 10 inventory listings</li>
+          <li>4 branded social media templates</li>
+        </ul>
+      </div>
+      <div class="pkg-foot"><strong>Best for:</strong> Small independent dealers starting out</div>
+    </div>
+
+    <!-- Growth (Featured) -->
+    <div class="pkg featured">
+      <div class="pkg-header">
+        <div class="pkg-badge">Most Popular</div>
+        <div class="pkg-name">Growth</div>
+        <div class="pkg-tagline">Premium look, faster sales</div>
+        <div class="pkg-price">R9,800 <small>once-off</small></div>
+      </div>
+      <div class="pkg-body">
+        <ul>
+          <li>15 AI vehicle images (studio + lifestyle)</li>
+          <li>Full dealership website + custom domain</li>
+          <li>Up to 30 inventory listings</li>
+          <li>8 social templates + 4 reels</li>
+          <li>Showroom virtual staging (2 rooms)</li>
+        </ul>
+      </div>
+      <div class="pkg-foot"><strong>Best for:</strong> Growing dealers who want to stand out</div>
+    </div>
+
+    <!-- Premium -->
+    <div class="pkg">
+      <div class="pkg-header">
+        <div class="pkg-name">Premium</div>
+        <div class="pkg-tagline">Complete brand transformation</div>
+        <div class="pkg-price">R18,500 <small>once-off</small></div>
+      </div>
+      <div class="pkg-body">
+        <ul>
+          <li>Up to 40 AI images (cinematic + lifestyle)</li>
+          <li>Premium custom website + unlimited listings</li>
+          <li>Branded backgrounds with logo</li>
+          <li>Monthly social content calendar</li>
+          <li>Full showroom virtual staging (5 spaces)</li>
+        </ul>
+      </div>
+      <div class="pkg-foot"><strong>Best for:</strong> Dealers ready to dominate their market</div>
+    </div>
+
+  </div>
+
+  <p class="section-label">Images-Only Packages</p>
+
+  <!-- Images Only Grid -->
+  <div class="pkg-grid">
+
+    <div class="pkg">
+      <div class="pkg-header">
+        <div class="pkg-name">Snap</div>
+        <div class="pkg-tagline">Quick &amp; clean listing shots</div>
+        <div class="pkg-price">R4,500 <small>once-off</small></div>
+      </div>
+      <div class="pkg-body">
+        <ul>
+          <li>5 cars – 5 angles each (25 images)</li>
+          <li>Clean studio backgrounds</li>
+          <li>Delivered within 24 hours</li>
+        </ul>
+      </div>
+      <div class="pkg-foot"><strong>Best for:</strong> Budget-friendly quick listings</div>
+    </div>
+
+    <div class="pkg featured">
+      <div class="pkg-header">
+        <div class="pkg-badge">Most Popular</div>
+        <div class="pkg-name">Showcase</div>
+        <div class="pkg-tagline">Stand out on AutoTrader &amp; social</div>
+        <div class="pkg-price">R11,250 <small>once-off</small></div>
+      </div>
+      <div class="pkg-body">
+        <ul>
+          <li>15 cars – 5 angles each (75 images)</li>
+          <li>Studio + lifestyle scenes</li>
+          <li>Advanced retouching</li>
+          <li>Delivered within 48 hours</li>
+        </ul>
+      </div>
+      <div class="pkg-foot"><strong>Best for:</strong> Active dealers needing premium imagery</div>
+    </div>
+
+    <div class="pkg">
+      <div class="pkg-header">
+        <div class="pkg-name">Signature</div>
+        <div class="pkg-tagline">Cinematic brand-focused imagery</div>
+        <div class="pkg-price">R19,500 <small>once-off</small></div>
+      </div>
+      <div class="pkg-body">
+        <ul>
+          <li>30+ cars – 5 angles each</li>
+          <li>Branded backgrounds + logo</li>
+          <li>Cinematic &amp lifestyle scenes</li>
+          <li>2 revision rounds</li>
+        </ul>
+      </div>
+      <div class="pkg-foot"><strong>Best for:</strong> Premium &amp; luxury dealers</div>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM CTA -->
+  <div class="bottom-cta">
+    <h2 style="font-family:'Syne',sans-serif; font-size:2.8rem; margin-bottom:1rem;">Ready to get started?</h2>
+    <p style="max-width:520px; margin:0 auto 2rem; color:var(--muted);">Tell us about your dealership size, current needs, and budget. We’ll send you a tailored proposal within 24 hours.</p>
+    <a href="mailto:hello@aimago.studio" class="cta-btn">Apply now — hello@aimago.studio</a>
+  </div>
+
+  <div style="text-align:center; margin-top:4rem; font-size:11px; color:#444452;">
+    Aimago Studio • Cape Town • hello@aimago.studio
+  </div>
+
+</div>
+</body>
+</html>
